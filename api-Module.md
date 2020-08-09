@@ -20,3 +20,9 @@ Exact same as `individual` part, but the target is Master students, who get thei
 1. `name` is required.
 2. This API is aimed at query courses via module name.
 3. Due to hot-update strategy, the accuracy of this API will not be guaranteed.
+
+### `GET /year1-list`
+1. Return all the name of year 1 groups in one array.
+
+### `GET /master-plan-list`
+1. Return all the master plan id and name in one object.
