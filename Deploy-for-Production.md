@@ -10,16 +10,19 @@ Since the server builtin Flask is for test only, which cannot be used as a produ
 ```ini
 [uwsgi]
 module = app:app # callable app object
+virtualenv = /var/www/nottingtable-flask/venv # the venv directory of the project
 
 master = true # use master process to control others
 processes = 4 # the number of processes
 threads = 2 # the number of threads under each process
-virtualenv = /var/www/nottingtable-flask/venv # the venv directory of the project
+enable-threads = true
+thunder-lock = true
+harakiri = 30 # destroy stuck processes
 
 socket = nottingtable.sock # unix socket file
 chmod-socket = 660 # socket permission
 vacuum = true # auto-delete socket file or log file after shutting down the uWSGI server
-
+disable-logging = True # disable uwsgi's log for performance
 die-on-term = true
 ```
 
