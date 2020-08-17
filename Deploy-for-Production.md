@@ -38,6 +38,7 @@ Group=www-data
 WorkingDirectory=/var/www/nottingtable-flask
 Environment="PATH=/var/www/nottingtable-flask/venv/bin"
 Environment="DATABASE_URI=mysql+pymysql://[database_user]:[database_password]@[database_address]:[database_port]/[database_name]"
+Environment="SERVER_NAME=[Server Domain Name/IP]"
 ExecStart=/var/www/nottingtable-flask/venv/bin/uwsgi --ini uwsgi.ini
 
 [Install]
